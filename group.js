@@ -18,7 +18,7 @@
       ] },
     { en: "Scientific Computing & AI Engineering Group", tr: "Bilimsel Hesaplama ve Yapay Zekâ Mühendisliği Grubu",
       members: [
-        { name: "Aegis Engineering Team", nameTr: "Aegis Mühendislik Ekibi", level: "team", initials: "Ae",
+        { name: "Aegis (Engineering Team)", nameTr: "Aegis (Mühendislik Ekibi)", level: "team", initials: "Ae",
           en: "Three computer engineering students and one electrical–electronics engineering student.",
           tr: "Üç bilgisayar mühendisliği ve bir elektrik-elektronik mühendisliği öğrencisi." }
       ] }
