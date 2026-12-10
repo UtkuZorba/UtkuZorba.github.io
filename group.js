@@ -9,10 +9,12 @@
         { name: "Enes Bal", level: "msc",
           en: "Physics Engineering, Istanbul Technical University",
           tr: "Fizik Mühendisliği, İstanbul Teknik Üniversitesi" },
+        { name: "Mete Yanpar", level: "msc",
+          en: "Istanbul Technical University",
+          tr: "İstanbul Teknik Üniversitesi" },
         { name: "Mert Acar", level: "bsc",
           en: "Physics, Yıldız Technical University",
-          tr: "Fizik Bölümü, Yıldız Teknik Üniversitesi" },
-        { name: "Mete Yanpar", level: "other", en: "", tr: "" }
+          tr: "Fizik Bölümü, Yıldız Teknik Üniversitesi" }
       ] },
     { en: "Scientific Computing & AI Engineering Group", tr: "Bilimsel Hesaplama ve Yapay Zekâ Mühendisliği Grubu",
       members: [
