@@ -18,13 +18,13 @@
     intro: "Lorentz-dışı kütleçekim ve sicim teorisi üzerine birlikte çalıştığım öğrenciler.",
     badge: { phd: "Doktora öğrencisi", msc: "Yüksek lisans öğrencisi", bsc: "Lisans öğrencisi" },
     joinT: "Gruba katılın",
-    joinP: "Bir doktora sonrası araştırmacı ve bir lisansüstü öğrenci için açık pozisyonlar →"
+    joinP: "Lisans, yüksek lisans ve doktora öğrencileri için açık pozisyonlar →"
   } : {
     nav: "Group", title: "Research Group",
     intro: "Students I work with on non-Lorentzian gravity and string theory.",
     badge: { phd: "Ph.D. student", msc: "M.Sc. student", bsc: "Undergraduate student" },
     joinT: "Join the group",
-    joinP: "Open positions for one postdoc and one graduate student →"
+    joinP: "Open positions for Bachelor's, Master's and PhD students →"
   };
 
   var research = document.getElementById("research");
