@@ -244,7 +244,7 @@
 (function () {
   var me = document.currentScript;
   if (!me) return;
-  ["group.js", "extras.js"].forEach(function (name) {
+  ["extras.js"].forEach(function (name) {
     var s = document.createElement("script");
     s.src = me.src.replace(/hero\.js(\?.*)?$/, name);
     s.async = false;
