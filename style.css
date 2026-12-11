@@ -261,3 +261,34 @@ h3.sub {
 .member.join .avatar { background: transparent; border: 2px dashed var(--violet, #6b4fd6); color: var(--violet, #6b4fd6); font-size: 1.5rem; }
 .member.join h3 { color: var(--violet, #6b4fd6); }
 @media (max-width: 760px) { .member .avatar { width: 52px; height: 52px; font-size: 1.05rem; } }
+
+/* AI and computational methods: featured research direction */
+.ai-feature {
+  position: relative; overflow: hidden; margin-top: 18px;
+  display: grid; grid-template-columns: 64px 1fr; gap: 22px; align-items: start;
+  padding: 26px 28px; border-radius: 14px; color: #e9eef7;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(155,227,255,.16) 0%, rgba(155,227,255,0) 45%),
+    radial-gradient(120% 140% at 0% 100%, rgba(183,155,255,.22) 0%, rgba(183,155,255,0) 50%),
+    linear-gradient(135deg, #0b1020 0%, #151033 55%, #0c1f2e 100%);
+  border: 1px solid rgba(183,155,255,.4);
+  box-shadow: 0 22px 44px -26px rgba(120,90,255,.75);
+}
+.ai-feature::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, #9be3ff, #b79bff, #ff9ad5);
+}
+.ai-icon { width: 64px; height: 64px; color: #b79bff; filter: drop-shadow(0 0 10px rgba(183,155,255,.55)); }
+.ai-kicker { margin: 0 0 4px; font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #9be3ff; }
+.ai-feature h3 { font-size: 1.45rem; margin: 0 0 10px; color: #fff; }
+.ai-lead { margin: 0 0 14px; color: #c9d3e3; max-width: 70ch; }
+.ai-points { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+.ai-points li { position: relative; padding-left: 18px; font-size: .92rem; color: #c9d3e3; line-height: 1.5; }
+.ai-points li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #9be3ff, #b79bff); }
+.ai-points b { color: #fff; }
+.ai-feature a { color: #9be3ff; }
+@media (max-width: 760px) {
+  .ai-feature { grid-template-columns: 1fr; gap: 12px; padding: 22px 20px; }
+  .ai-icon { width: 48px; height: 48px; }
+  .ai-points { grid-template-columns: 1fr; }
+}
