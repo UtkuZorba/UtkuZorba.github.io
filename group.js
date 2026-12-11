@@ -17,6 +17,8 @@
           tr: "Fizik Bölümü, Yıldız Teknik Üniversitesi" }
       ] },
     { en: "Scientific Computing & AI Engineering Group", tr: "Bilimsel Hesaplama ve Yapay Zekâ Mühendisliği Grubu",
+      den: "Reliable computational tools for scientific research, and efficient, checkable use of AI in research.",
+      dtr: "Bilimsel araştırma için güvenilir hesaplama araçları ve yapay zekânın araştırmada verimli, denetlenebilir kullanımı.",
       members: [
         { name: "Aegis (Engineering Team)", nameTr: "Aegis (Mühendislik Ekibi)", level: "team", initials: "Ae",
           en: "Three computer engineering students and one electrical–electronics engineering student.",
@@ -47,7 +49,8 @@
 
   var html = '<section id="group"><h2>' + T.title + '</h2><p class="group-intro">' + T.intro + '</p>';
   GROUPS.forEach(function (g, gi) {
-    html += '<h3 class="sub">' + esc(TR ? g.tr : g.en) + '</h3><div class="members">';
+    html += '<h3 class="sub">' + esc(TR ? g.tr : g.en) + '</h3>' +
+      ((TR ? g.dtr : g.den) ? '<p class="group-desc">' + esc(TR ? g.dtr : g.den) + '</p>' : '') + '<div class="members">';
     g.members.forEach(function (m) {
       var name = (TR && m.nameTr) ? m.nameTr : m.name;
       var info = TR ? m.tr : m.en;
@@ -74,6 +77,7 @@
   st.textContent =
     '.group-intro{color:var(--muted);margin:0 0 18px}' +
     '#group h3.sub{margin:22px 0 12px}' +
+    '.group-desc{color:var(--muted);margin:-4px 0 12px;font-size:.95rem}' +
     '.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}' +
     '.member{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);transition:transform .25s ease,box-shadow .25s ease}' +
     '.member:hover{transform:translateY(-3px);box-shadow:0 10px 28px -14px color-mix(in srgb,var(--violet,#6b4fd6) 55%,transparent)}' +
