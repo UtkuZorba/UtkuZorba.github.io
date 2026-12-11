@@ -253,29 +253,30 @@
   (function () {
     var host = document.getElementById("career");
     if (!host) return;
+    var dnow = new Date(), NOW = dnow.getFullYear() + dnow.getMonth() / 12;
     var L = TR ? {
       home: "İstanbul", away: "Yurt dışı", now: "bugün",
-      bars: [[2013, 2021, "İTÜ", 0], [2021, 2023, "Boğaziçi", 0], [2023, 2024, "İTÜ", 0], [2024, 2026.9, "İÜC", 0, 1],
+      bars: [[2013, 2021, "İTÜ", 0], [2021, 2023, "Boğaziçi", 0], [2023, 2024, "İTÜ", 0], [2024, NOW, "İÜC", 0, 1],
              [2019.92, 2020.25, "Groningen", 1], [2025.75, 2025.92, "Kopenhag · NBI", 1]],
       dots: [[2010, "Lisans"], [2014, "Y. Lisans"], [2021, "Doktora"]]
     } : {
       home: "Istanbul", away: "Abroad", now: "now",
-      bars: [[2013, 2021, "ITU", 0], [2021, 2023, "Boğaziçi", 0], [2023, 2024, "ITU", 0], [2024, 2026.9, "IUC", 0, 1],
+      bars: [[2013, 2021, "ITU", 0], [2021, 2023, "Boğaziçi", 0], [2023, 2024, "ITU", 0], [2024, NOW, "IUC", 0, 1],
              [2019.92, 2020.25, "Groningen", 1], [2025.75, 2025.92, "Copenhagen · NBI", 1]],
       dots: [[2010, "B.Sc."], [2014, "M.Sc."], [2021, "Ph.D."]]
     };
-    var A = 2009.5, B = 2027, PADL = 78, Wd = 760, Hd = 150;
+    var A = 2009.5, B = Math.max(2027, NOW + 0.1), PADL = 78, Wd = 760, Hd = 150;
     function X(y) { return PADL + (y - A) / (B - A) * (Wd - PADL - 10); }
     var svg = el("svg", { viewBox: "0 0 " + Wd + " " + Hd, role: "img",
       "aria-label": TR ? "Kariyer zaman çizelgesi" : "Career timeline" }, host);
     var lanes = [28, 66], axisY = 106;
     el("text", { x: 0, y: lanes[0] + 15, "class": "lane" }, svg).textContent = L.home;
     el("text", { x: 0, y: lanes[1] + 15, "class": "lane" }, svg).textContent = L.away;
-    for (var y = 2010; y <= 2026; y += 2) {
+    for (var y = 2010; y <= NOW; y += 2) {
       el("line", { x1: X(y), x2: X(y), y1: 16, y2: axisY, "class": "grid" }, svg);
       el("text", { x: X(y), y: axisY + 38, "class": "tick" }, svg).textContent = y;
     }
-    el("line", { x1: X(2010), x2: X(2026.9), y1: axisY, y2: axisY, "class": "axis" }, svg);
+    el("line", { x1: X(2010), x2: X(NOW), y1: axisY, y2: axisY, "class": "axis" }, svg);
     L.bars.forEach(function (b) {
       var x1 = X(b[0]), x2 = Math.max(X(b[1]), x1 + 8), lane = lanes[b[3]];
       el("rect", { x: x1, y: lane, width: x2 - x1 - 2, height: 22, rx: 5, "class": "seg" + (b[3] ? " away" : "") + (b[4] ? " current" : "") }, svg);
